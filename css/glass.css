@@ -35,10 +35,8 @@ body::after{
   box-shadow:var(--pane-hi),var(--pane-rim),var(--pane-tint),var(--pane-shadow);
 }
 .hero__facts,.project-card{background:var(--pane-bg-strong)}
-.hero__facts{padding:clamp(1.05rem,2vw,1.45rem) clamp(1.15rem,2.2vw,1.6rem)}
+.hero__facts{padding:clamp(1.4rem,2.4vw,1.9rem) clamp(1.4rem,2.6vw,2rem)}
 
-/* ---------- status pill + chips read as inset glass, no second blur ---------- */
-.status{-webkit-backdrop-filter:blur(14px) saturate(var(--glass-sat));backdrop-filter:blur(14px) saturate(var(--glass-sat))}
 
 /* ---------- about details + credentials ---------- */
 .details,.credential{-webkit-backdrop-filter:blur(22px) saturate(var(--glass-sat));backdrop-filter:blur(22px) saturate(var(--glass-sat))}
@@ -135,10 +133,10 @@ body::after{
     background:var(--surface);box-shadow:none;border-color:var(--line);
   }
   .featured__media{background:var(--surface-2)}
-  .status,.btn--ghost{background:var(--surface);box-shadow:none;border-color:var(--line)}
+  .btn--ghost{background:var(--surface);box-shadow:none;border-color:var(--line)}
   .chips li{background:var(--surface);box-shadow:none}
   .contact__panel{background:var(--inv-solid);border-color:var(--inv-line);box-shadow:none}
-  .copy-btn,.status--dark{background:transparent;box-shadow:none}
+  .copy-btn{background:transparent;box-shadow:none}
 }
 
 /* Users who ask the OS for reduced transparency get the pre-glass system back. */
@@ -146,12 +144,12 @@ body::after{
   body::before,body::after{display:none}
   .nav__inner,.nav.is-scrolled .nav__inner{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-color:var(--line)}
   .nav__links{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
-  .hero__facts,.details,.credential,.featured__card,.project-card,.browser,.status,.to-top,.chips li{
+  .hero__facts,.details,.credential,.featured__card,.project-card,.browser,.to-top,.chips li{
     background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;
     box-shadow:none;border-color:var(--line);
   }
   .featured__media{background:var(--surface-2)}
-  .contact__panel,.copy-btn,.status--dark{
+  .contact__panel,.copy-btn{
     background:var(--inv-solid);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
   }
   .btn--ghost,.theme-toggle,.nav__toggle,.project-card__arrow{
