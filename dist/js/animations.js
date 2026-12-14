@@ -602,18 +602,70 @@ function initCopy() {
   });
 }
 
+function initHeroParallax() {
+  const hero = document.querySelector(".hero");
+  if (!hero || reduceMotion() || !finePointer()) return;
+  const state = { x: 0, y: 0, tx: 0, ty: 0 };
+  let raf = 0;
+  const tick = () => {
+    state.x += (state.tx - state.x) * 0.075;
+    state.y += (state.ty - state.y) * 0.075;
+    hero.style.setProperty("--px", state.x.toFixed(4));
+    hero.style.setProperty("--py", state.y.toFixed(4));
+    const settled = Math.abs(state.tx - state.x) < 0.001 && Math.abs(state.ty - state.y) < 0.001;
+    raf = settled ? 0 : requestAnimationFrame(tick);
+  };
+  const start = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  hero.addEventListener("pointermove", (event) => {
+    const r = hero.getBoundingClientRect();
+    state.tx = clamp(((event.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+    state.ty = clamp(((event.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+    start();
+  }, { passive: true });
+  hero.addEventListener("pointerleave", () => {
+    state.tx = 0;
+    state.ty = 0;
+    start();
+  });
+}
+
+function initHeroData() {
+  const facts = document.querySelector(".hero__facts");
+  if (!facts) return;
+  const counters = [...facts.querySelectorAll("[data-count]")];
+  if (reduceMotion() || !counters.length) return;
+  counters.forEach((node) => { node.textContent = "0"; });
+  const run = () => counters.forEach((node) => {
+    const to = Number(node.dataset.count);
+    const duration = 1400;
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = clamp((now - t0) / duration, 0, 1);
+      node.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 4))));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  // start once the card's rows have begun to land
+  const delay = (parseFloat(getComputedStyle(facts).getPropertyValue("--d")) || 0) * 1000 + 500;
+  setTimeout(run, delay);
+}
+
 function initClock() {
-  const node = document.getElementById("local-time");
-  if (!node) return;
+  const nodes = [document.getElementById("local-time"), document.getElementById("hero-time")].filter(Boolean);
+  if (!nodes.length) return;
   const format = new Intl.DateTimeFormat("en-PH", {
     timeZone: "Asia/Manila",
     hour: "numeric",
     minute: "2-digit",
     hour12: true
   });
-  const tick = () => { node.textContent = format.format(new Date()) + " local"; };
+  const tick = () => {
+    const time = format.format(new Date());
+    nodes.forEach((node) => { node.textContent = node.id === "local-time" ? time + " local" : time; });
+  };
   tick();
-  setInterval(tick, 30000);
+  setInterval(tick, 15000);
 }
 
 function initBackToTop() {
@@ -629,6 +681,8 @@ export function initAnimations() {
   assignStagger();
   initHeroName();
   initHeroField();
+  initHeroParallax();
+  initHeroData();
   initSheen();
   initMagnetic();
   initStatCount();

@@ -20,12 +20,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=20261026m">
-<link rel="stylesheet" href="css/base.css?v=20261026m">
-<link rel="stylesheet" href="css/layout.css?v=20261026m">
-<link rel="stylesheet" href="css/components.css?v=20261026m">
-<link rel="stylesheet" href="css/glass.css?v=20261026m">
-<link rel="stylesheet" href="css/animations.css?v=20261026m">
+<link rel="stylesheet" href="css/tokens.css?v=20261214c">
+<link rel="stylesheet" href="css/base.css?v=20261214c">
+<link rel="stylesheet" href="css/layout.css?v=20261214c">
+<link rel="stylesheet" href="css/components.css?v=20261214c">
+<link rel="stylesheet" href="css/glass.css?v=20261214c">
+<link rel="stylesheet" href="css/animations.css?v=20261214c">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -61,26 +61,22 @@
       <span class="hero__wash" id="hero-wash"></span>
       <canvas class="hero__field" id="hero-field"></canvas>
     </div>
-    <div class="hero__top" data-animate>
-      <span class="status"><span class="status__dot" aria-hidden="true"></span>Open to junior roles</span>
-      <p class="hero__meta">Portfolio — 2026</p>
-    </div>
-    <h1 id="hero-title" data-split="chars">Jen Otehlie Mina</h1>
+    <h1 id="hero-title" class="hero__title" data-split="chars">Jen Otehlie Mina</h1>
     <div class="hero__grid">
-      <div class="hero__intro" data-animate>
-        <p class="hero__lead">I build responsive interfaces with JavaScript and TypeScript, then test them across browsers and screen sizes. I started in graphic design, so what I ship looks good and holds up.</p>
-        <div class="hero__actions">
-          <a class="btn btn--ink" href="mailto:jenotehliemina@gmail.com">Email me
+      <div class="hero__intro">
+        <p class="hero__lead" data-animate style="--d:1.35s">I build responsive interfaces with JavaScript and TypeScript, then test them across browsers and screen sizes. I started in graphic design, so what I ship looks good and holds up.</p>
+        <div class="hero__actions" data-animate style="--d:1.5s">
+          <a class="btn btn--ink btn--lg" href="mailto:jenotehliemina@gmail.com">Email me
             <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 L13 3"/><path d="M6 3 H13 V10"/></svg>
           </a>
           <a class="link link--arrow" href="https://github.com/Mina-Jen" target="_blank" rel="noopener noreferrer">See my GitHub <span class="arrow-glyph" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <dl class="hero__facts" data-animate>
-        <div><dt>Based in</dt><dd>Marikina, Philippines</dd></div>
-        <div><dt>Focus</dt><dd>Front-end &amp; QA</dd></div>
-        <div><dt>Working with</dt><dd>TypeScript, React, Java</dd></div>
-        <div><dt>Latest project</dt><dd>Sinag: Banking Application</dd></div>
+      <dl class="hero__facts" data-animate style="--d:1.7s">
+        <div style="--i:0"><dt>Open to</dt><dd>Junior front-end &amp; QA roles</dd></div>
+        <div style="--i:1"><dt>Based in</dt><dd>Marikina, PH <span class="hero__time" id="hero-time"></span></dd></div>
+        <div style="--i:2"><dt>Working with</dt><dd>TypeScript, React, Java</dd></div>
+        <div style="--i:3"><dt>Latest project</dt><dd>Sinag banking app · <span data-count="643">643</span> tests</dd></div>
       </dl>
     </div>
   </section>
@@ -157,7 +153,6 @@
     <div class="contact__panel" data-animate>
       <div class="contact__top">
         <p class="label label--light"><span class="label__no">05</span>Contact</p>
-        <span class="status status--dark"><span class="status__dot" aria-hidden="true"></span>Open to junior roles</span>
       </div>
       <div class="contact__grid">
         <div class="contact__intro">
@@ -191,6 +186,6 @@
 <button class="to-top" id="to-top" type="button" aria-label="Back to top">
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14 V3"/><path d="M3.5 7.5 L8 3 L12.5 7.5"/></svg>
 </button>
-<script type="module" src="js/main.js?v=20261026m"></script>
+<script type="module" src="js/main.js?v=20261214c"></script>
 </body>
 </html>

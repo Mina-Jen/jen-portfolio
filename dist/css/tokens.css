@@ -84,7 +84,7 @@
   --nav-hi:inset 0 1px 0 rgba(255,255,255,.1);
   --nav-shadow:0 14px 36px -24px rgba(0,0,0,.85);
 
-  /* inset glass pills: status, chips, ghost buttons, icon buttons */
+  /* inset glass pills: chips, ghost buttons, icon buttons */
   --chip-field:rgba(255,255,255,.05);
   --chip-border:rgba(255,255,255,.13);
   --chip-hi:inset 0 1px 0 rgba(255,255,255,.1);
@@ -100,7 +100,13 @@
   /* hero canvas */
   --field-a:#75757F;
   --field-b:#3A3A41;
-  --hero-wash:radial-gradient(circle,rgba(165,180,252,.16) 0%,rgba(165,180,252,.055) 40%,rgba(165,180,252,0) 68%);
+  /* a dawn-coloured mesh in place of a single glow: indigo core, violet drift, a warm low edge */
+  --hero-wash:
+    radial-gradient(42% 36% at 44% 46%,rgba(129,140,248,.26),rgba(129,140,248,0) 100%),
+    radial-gradient(38% 30% at 62% 60%,rgba(192,132,252,.15),rgba(192,132,252,0) 100%),
+    radial-gradient(46% 26% at 50% 74%,rgba(251,191,146,.10),rgba(251,191,146,0) 100%),
+    radial-gradient(60% 48% at 54% 50%,rgba(99,102,241,.08),rgba(99,102,241,0) 100%);
+  --hero-grain-opacity:.55;
 
   /* featured media + contact bloom */
   --feat-media-bg:linear-gradient(165deg,rgba(255,255,255,.03),rgba(255,255,255,.008) 52%,rgba(129,140,248,.035));
@@ -194,7 +200,12 @@
 
   --field-a:#A3A3AC;
   --field-b:#D0D0D6;
-  --hero-wash:radial-gradient(circle,rgba(99,102,241,.13) 0%,rgba(99,102,241,.045) 42%,rgba(99,102,241,0) 68%);
+  --hero-wash:
+    radial-gradient(42% 36% at 44% 46%,rgba(99,102,241,.18),rgba(99,102,241,0) 100%),
+    radial-gradient(38% 30% at 62% 60%,rgba(168,85,247,.11),rgba(168,85,247,0) 100%),
+    radial-gradient(46% 26% at 50% 74%,rgba(251,146,60,.10),rgba(251,146,60,0) 100%),
+    radial-gradient(60% 48% at 54% 50%,rgba(129,140,248,.07),rgba(129,140,248,0) 100%);
+  --hero-grain-opacity:.4;
 
   --feat-media-bg:linear-gradient(165deg,rgba(255,255,255,.5),rgba(255,255,255,.2) 52%,rgba(99,102,241,.05));
   --bloom:radial-gradient(circle,rgba(99,102,241,.18),rgba(99,102,241,.08) 42%,rgba(99,102,241,0) 66%);
